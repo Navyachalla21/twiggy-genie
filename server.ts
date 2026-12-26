@@ -4,6 +4,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import * as s from "./store.js";
 import { genie } from "./genie.js";
+import { api } from "./api.js";
+import { init, save } from "./db.js";
 
 const str = z.string(), num = z.number(), opt = num.optional();
 const item = z.object({ dish_id: str, name: str, qty: num, price: num });
@@ -18,6 +20,7 @@ function build(u: s.User) {
     server.registerTool(name, { description, inputSchema, outputSchema }, async (a: any) => {
       try {
         const out: any = run(a);
+        await save(u);
         return { content: [{ type: "text" as const, text: JSON.stringify(out) }], structuredContent: out };
       } catch (e: any) {
         return { content: [{ type: "text" as const, text: e.message }], isError: true };
@@ -43,8 +46,10 @@ const app = express();
 app.use(express.json());
 app.use(express.static("public"));
 genie(app, build);
-app.post("/api/eval/token", (req, res) => {
-  try { res.json({ token: s.createUser(req.body) }); }
+api(app);
+await init();
+app.post("/api/eval/token", async (req, res) => {
+  try { const token = s.createUser(req.body); await save(s.users.get(token)!, token); res.json({ token }); }
   catch (e: any) { res.status(400).json({ error: e.message }); }
 });
 app.all("/mcp", async (req, res) => {

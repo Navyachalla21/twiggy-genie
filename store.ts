@@ -5,18 +5,19 @@ export const restaurants: any[] = load("restaurants");
 export const dishes: any[] = load("dishes");
 const CITY: Record<string, [number, number]> = { Bengaluru: [12.9716, 77.5946], Mumbai: [19.076, 72.8777],
   Delhi: [28.6139, 77.209], Hyderabad: [17.385, 78.4867], Chennai: [13.0827, 80.2707], Pune: [18.5204, 73.8567] };
-export type User = { diet: string; allergens: string[]; city: string; budget: number;
+export type User = { id: string; email?: string; pass?: string; address?: string; diet: string; allergens: string[]; city: string; budget: number;
   cart: Map<string, number>; preview?: { id: string; hash: string; expires: number } };
-export const users = new Map<string, User>(); // token -> user (in memory)
-const orders: { id: string; user: User; total: number; at: number; cancelled?: boolean }[] = [];
+export const sha = (t: string) => createHash("sha256").update(t).digest("hex");
+class Tokens extends Map<string, User> { get(t: string) { return super.get(sha(t)); } } // keys are token hashes
+export const users = new Tokens();
+export function newToken(u: User) { const t = randomUUID(); users.set(sha(t), u); return t; }
+export const orders: { id: string; user: User; total: number; at: number; cancelled?: boolean }[] = [];
 
 export function createUser(p: any) {
   if (!["veg", "jain", "eggetarian", "nonveg"].includes(p?.diet) || !CITY[p.city] || !Array.isArray(p.allergens))
     throw new Error("Invalid profile");
-  const token = randomUUID();
-  users.set(token, { diet: p.diet, city: p.city, budget: Number(p.budget) || 500,
+  return newToken({ id: randomUUID(), diet: p.diet, city: p.city, budget: Number(p.budget) || 500,
     allergens: p.allergens.map((a: string) => a.toLowerCase()), cart: new Map() });
-  return token;
 }
 const rest = (id: string) => restaurants.find(r => r.id === id);
 const dish = (id: string) => dishes.find(d => d.id === id);

@@ -3,17 +3,19 @@
 #chat{flex:2;min-width:280px}aside{flex:1;min-width:220px;border:1px solid #ccc;padding:10px}p{white-space:pre-wrap}
 .t{font:12px monospace;color:#666}input,select,button{padding:8px;margin:2px}#msg{width:70%}</style>
 <h2>Twiggy Genie</h2>
-<div id="setup">Diet <select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
+<div id="setup">Email <input id="email" type="email"> Password <input id="pw" type="password"> <button id="login">Log in</button><br>New here? Fill in your profile:<br>Address <input id="address"> Diet <select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
 City <select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
-Allergens <input id="al" placeholder="peanut, dairy"> Budget <input id="budget" type="number" value="500"> <button id="go">Start</button></div>
+Allergens <input id="al" placeholder="peanut, dairy"> Budget <input id="budget" type="number" value="500"> <button id="go">Sign up</button></div>
 <main hidden><div id="chat"><div id="log"></div><input id="msg" placeholder="Something spicy under 300"><button id="send">Send</button></div>
 <aside><h3>Cart</h3><div id="cart">Empty</div></aside></main>
 <script>
 const $=id=>document.getElementById(id);let token;
 const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json());
 const line=(text,cls)=>{const p=document.createElement("p");p.textContent=text;p.className=cls||"";$("log").append(p)};
-$("go").onclick=async()=>{const r=await post("/api/eval/token",{diet:$("diet").value,city:$("city").value,budget:+$("budget").value,
-allergens:$("al").value.split(",").map(x=>x.trim()).filter(Boolean)});if(!r.token)return alert(r.error);
+$("login").onclick=async()=>enter(await post("/api/login",{email:$("email").value,password:$("pw").value}));
+$("go").onclick=async()=>enter(await post("/api/signup",{email:$("email").value,password:$("pw").value,address:$("address").value,diet:$("diet").value,city:$("city").value,budget:+$("budget").value,
+allergens:$("al").value.split(",").map(x=>x.trim()).filter(Boolean)}));
+function enter(r){if(!r.token)return alert(r.error);
 token=r.token;$("setup").hidden=true;document.querySelector("main").hidden=false};
 async function send(){const m=$("msg").value.trim();if(!m||$("send").disabled)return;$("msg").value="";line("You: "+m);$("send").disabled=true;
 try{const r=await post("/api/chat",{token,message:m});(r.trace||[]).forEach(t=>line((t.ok?"✓ ":"✗ ")+t.tool+" "+JSON.stringify(t.args),"t"));
