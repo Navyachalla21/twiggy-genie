@@ -33,7 +33,14 @@ Use the returned token as `Authorization: Bearer <token>`.
     BASE_URL=https://twiggy-genie-7y5t.onrender.com npx tsx eval.ts
 Success checks are approximate: order placed after "yes", or a question asked, or no order when refusal is expected.
 
-Results: _not yet run_
+| Run | Success | Violations | Errors | Avg tools | Avg latency | Est. cost |
+|---|---|---|---|---|---|---|
+| 1 (single message, then "yes") | 17/25 | 0 | 1 | 3.64 | 9.4 s | $0.0622 |
+
+Model: gemini-3.5-flash-lite. Run at night (IST), when some restaurants are closed.
+
+Failure studied: intent 20 ("a dessert under 150") searched repeatedly and hit the tool limit. Change: the prompt now caps searches at 3 per message.
+The eval was also changed for run 2 to answer one follow-up question, so runs 1 and 2 are not directly comparable.
 
 ## AI usage log
 The code and documents were largely generated with Claude (26 Dec). I set up, deployed and manually tested ordering through MCP Inspector and the chat.

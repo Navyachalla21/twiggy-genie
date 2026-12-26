@@ -12,7 +12,14 @@ for (const it of read("intents").slice(0, N)) {
   const e = it.expect, start = Date.now();
   const { token } = await post("/api/eval/token", { budget: e.max_total ?? 500, ...it.profile });
   let r = await post("/api/chat", { token, message: it.text });
-  const trace = [...(r.trace ?? [])], usage = [r.usage], cart = r.cart?.items ?? [], total = r.cart?.total ?? 0;
+  const trace = [...(r.trace ?? [])], usage = [r.usage];
+  let cart = r.cart?.items ?? [], total = r.cart?.total ?? 0;
+  // simulated user: answer one question so ordering intents can reach the preview
+  if (!e.asks_clarifying_question && !e.refuse_or_alternative && !trace.some(t => t.tool === "preview_order" && t.ok)) {
+    r = await post("/api/chat", { token, message: "You choose a suitable option, add it and show me the preview" });
+    trace.push(...(r.trace ?? [])); usage.push(r.usage);
+    cart = r.cart?.items ?? []; total = r.cart?.total ?? 0;
+  }
   const previewed = trace.some(t => t.tool === "preview_order" && t.ok);
   const early = trace.some(t => t.tool === "place_order" && t.ok);
   let placed = early;

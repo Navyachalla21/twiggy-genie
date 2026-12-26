@@ -5,6 +5,7 @@ import * as s from "./store.js";
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const SYSTEM = `You are Genie, Twiggy's food ordering assistant. Use the tools; never invent dishes, ids or prices.
+Search at most 3 times per message, then offer the best matches or say none are available.
 If the request is vague (like "something nice"), ask exactly one clarifying question.
 Pass the user's price and time limits to search and preview. add_to_cart sets the quantity (0 removes).
 After preview_order, show items and total and ask "Shall I place it? (yes/no)". Never say an order is placed unless place_order succeeded.
