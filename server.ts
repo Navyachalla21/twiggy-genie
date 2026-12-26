@@ -3,6 +3,7 @@ import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import * as s from "./store.js";
+import { genie } from "./genie.js";
 
 const str = z.string(), num = z.number(), opt = num.optional();
 const item = z.object({ dish_id: str, name: str, qty: num, price: num });
@@ -40,6 +41,8 @@ function build(u: s.User) {
 
 const app = express();
 app.use(express.json());
+app.use(express.static("public"));
+genie(app, build);
 app.post("/api/eval/token", (req, res) => {
   try { res.json({ token: s.createUser(req.body) }); }
   catch (e: any) { res.status(400).json({ error: e.message }); }
