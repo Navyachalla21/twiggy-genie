@@ -23,6 +23,7 @@ export function genie(app: Express, build: (u: s.User) => any) {
     const previewed = u.preview?.id; // must come from an earlier turn
     const highAllowed = saidYes && chat.askedHigh === true;
     const trace: any[] = [];
+    const usage = { input: 0, output: 0 };
     try {
       const client = new Client({ name: "genie", version: "1.0.0" });
       const [a, b] = InMemoryTransport.createLinkedPair();
@@ -39,12 +40,14 @@ export function genie(app: Express, build: (u: s.User) => any) {
             tools: [{ functionDeclarations: tools }] }),
         });
         const data: any = await r.json();
+        usage.input += data.usageMetadata?.promptTokenCount ?? 0;
+        usage.output += (data.usageMetadata?.candidatesTokenCount ?? 0) + (data.usageMetadata?.thoughtsTokenCount ?? 0);
         const content = data.candidates?.[0]?.content;
         if (!content?.parts) throw new Error(data.error?.message ?? "The model returned no answer");
         chat.contents.push(content);
         const calls = content.parts.filter((p: any) => p.functionCall).map((p: any) => p.functionCall);
         if (!calls.length)
-          return void res.json({ reply: content.parts.map((p: any) => p.text ?? "").join(""), trace, cart: s.view(u) });
+          return void res.json({ reply: content.parts.map((p: any) => p.text ?? "").join(""), trace, usage, cart: s.view(u) });
         const parts = [];
         for (const c of calls) {
           const args = { ...c.args };
@@ -66,7 +69,7 @@ export function genie(app: Express, build: (u: s.User) => any) {
       throw new Error("Too many tool calls; please rephrase");
     } catch (e: any) {
       chat.contents.length = start;
-      res.status(500).json({ error: e.message, trace, cart: s.view(u) });
+      res.status(500).json({ error: e.message, trace, usage, cart: s.view(u) });
     }
   });
 }
