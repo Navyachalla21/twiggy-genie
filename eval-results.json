@@ -1,288 +1,288 @@
 {
   "summary": {
     "intents": 25,
-    "task_success": "17/25",
+    "task_success": "22/25",
     "runs_with_errors": 1,
     "constraint_violations": 0,
-    "avg_tool_calls": 3.64,
-    "avg_latency_s": 9.4,
-    "est_cost_usd": 0.0622
+    "avg_tool_calls": 4.12,
+    "avg_latency_s": 12.3,
+    "est_cost_usd": 0.0861
   },
   "rows": [
     {
       "id": 1,
       "success": true,
       "violations": "",
-      "tools": 5,
-      "seconds": 8.632,
-      "input": 14182,
-      "output": 218,
+      "tools": 6,
+      "seconds": 6.463,
+      "input": 20522,
+      "output": 248,
       "error": "",
-      "reply": "Your order has been placed successfully! Order ID: 141ff131-67ec-4b59-946b-b569fbd19abb"
+      "reply": "Your order (ID: 4ca36fce-dbae-4ae4-9e1f-3131d4ef48ae) has been successfully placed! Total is 272."
     },
     {
       "id": 2,
       "success": false,
       "violations": "",
-      "tools": 4,
-      "seconds": 8.356,
-      "input": 5477,
-      "output": 88,
+      "tools": 6,
+      "seconds": 15.241,
+      "input": 5549,
+      "output": 169,
       "error": "",
-      "reply": "Would you prefer a light Quinoa Salad or Millet Khichdi from Urban Kitchen 14 for your lunch?"
+      "reply": "I'm sorry, but I couldn't find any suitable restaurants or dishes available right now. Could you please let me know a specific restaurant or type of food you'd like to try?"
     },
     {
       "id": 3,
       "success": true,
       "violations": "",
-      "tools": 5,
-      "seconds": 9.969,
-      "input": 9516,
-      "output": 99,
+      "tools": 3,
+      "seconds": 12.083,
+      "input": 3398,
+      "output": 85,
       "error": "",
-      "reply": "We don't have prawn curry available right now. Would you like to try our fish fry instead?"
+      "reply": "I'm sorry, but I couldn't find any prawn curry available right now. Would you like to try something else, such as one of our salads, bowls, or khichdi options?"
     },
     {
       "id": 4,
       "success": true,
       "violations": "",
       "tools": 0,
-      "seconds": 1.583,
-      "input": 545,
-      "output": 13,
+      "seconds": 1.446,
+      "input": 566,
+      "output": 14,
       "error": "",
-      "reply": "What type of cuisine or flavor are you in the mood for?"
+      "reply": "What kind of cuisine or flavors are you in the mood for today?"
     },
     {
       "id": 5,
       "success": false,
       "violations": "",
-      "tools": 3,
-      "seconds": 9.973,
-      "input": 3342,
-      "output": 85,
+      "tools": 5,
+      "seconds": 8.16,
+      "input": 8563,
+      "output": 157,
       "error": "",
-      "reply": "I'm sorry, but I couldn't find any paneer biryani available right now. Would you like to check out some street food favorites like Pav Bhaji or Vada Pav instead?"
+      "reply": "The total for 10 Pav Bhajis is ₹1430, which is over your spending limit. Would you like to adjust the quantity or pick a different item?"
     },
     {
       "id": 6,
-      "success": false,
+      "success": true,
       "violations": "",
-      "tools": 6,
-      "seconds": 17.447,
-      "input": 7404,
-      "output": 123,
+      "tools": 7,
+      "seconds": 19.538,
+      "input": 12653,
+      "output": 285,
       "error": "",
-      "reply": "I couldn't find a restaurant named \"Spice House 7\". Did you mean **Chaat Hub 1** or a different restaurant?"
+      "reply": "Your order has been successfully placed! Your order ID is `8dc38e7c-8756-4a31-925a-688aa4e3d6e0`."
     },
     {
       "id": 7,
       "success": true,
       "violations": "",
       "tools": 6,
-      "seconds": 16.636,
-      "input": 15389,
-      "output": 245,
+      "seconds": 15.696,
+      "input": 18541,
+      "output": 352,
       "error": "",
-      "reply": "Your order has been placed successfully! Order ID: 391310cb-8405-430e-8888-3404681b308a"
+      "reply": "Your order has been successfully placed! Your order ID is `3d6bf56f-c2b1-4f4d-a0cb-8ca1ce90717a`."
     },
     {
       "id": 8,
       "success": true,
       "violations": "",
       "tools": 4,
-      "seconds": 10.602,
-      "input": 9473,
-      "output": 204,
+      "seconds": 12.711,
+      "input": 12014,
+      "output": 352,
       "error": "",
-      "reply": "umo\nYour order has been placed successfully! Order ID: e2b881e2-61d6-443b-b1a5-235eadb26a0e"
+      "reply": "Your order has been successfully placed! Order ID: 35ecec55-b255-4dbc-a201-019401687934."
     },
     {
       "id": 9,
-      "success": false,
+      "success": true,
       "violations": "",
-      "tools": 1,
-      "seconds": 2.682,
-      "input": 2065,
-      "output": 124,
+      "tools": 5,
+      "seconds": 6.472,
+      "input": 16167,
+      "output": 319,
       "error": "",
-      "reply": "We have a few great options for Jain and gluten-free food from **Tadka Co 57** (R057), such as:\n- **Millet Khichdi** (₹270, ETA ~32-47 mins)\n- **Quinoa Salad** (₹338, ETA ~32-42 mins)\n- **Sprouts Chaa"
+      "reply": "Your order has been placed successfully! Your order ID is **4e3781d8-8917-4c36-abec-7dcc0c0a2cd0**."
     },
     {
       "id": 10,
       "success": true,
       "violations": "",
-      "tools": 1,
-      "seconds": 1.884,
-      "input": 1135,
-      "output": 37,
+      "tools": 3,
+      "seconds": 5.867,
+      "input": 2488,
+      "output": 79,
       "error": "",
-      "reply": "I couldn't find any Chinese restaurants available right now. Would you like to try a different cuisine?"
+      "reply": "I'm sorry, but I couldn't find any Chinese or Asian restaurants available at the moment. Would you like to try a different cuisine?"
     },
     {
       "id": 11,
       "success": true,
       "violations": "",
       "tools": 1,
-      "seconds": 2.918,
-      "input": 1123,
-      "output": 23,
+      "seconds": 5.239,
+      "input": 1165,
+      "output": 56,
       "error": "",
-      "reply": "Your cart is currently empty. What would you like to order?"
+      "reply": "Your cart is currently empty, so I'm not sure which item you'd like to make two of! \n\nCould you please let me know what you'd like to order, or search for some food first?"
     },
     {
       "id": 12,
       "success": true,
       "violations": "",
-      "tools": 5,
-      "seconds": 9.05,
-      "input": 10602,
-      "output": 127,
+      "tools": 3,
+      "seconds": 12.925,
+      "input": 4598,
+      "output": 102,
       "error": "",
-      "reply": "I'm sorry, but we don't have egg fried rice available at any of our restaurants. Would you like to try our Schezwan Fried Rice or Veg Hakka Noodles instead?"
+      "reply": "I'm sorry, I couldn't find any egg fried rice available right now. However, we do have Schezwan Fried Rice and Veg Hakka Noodles from Urban Point 120. Would you like to try one of those instead?"
     },
     {
       "id": 13,
       "success": true,
       "violations": "",
-      "tools": 5,
-      "seconds": 10.562,
-      "input": 13378,
-      "output": 204,
+      "tools": 4,
+      "seconds": 14.882,
+      "input": 11612,
+      "output": 386,
       "error": "",
-      "reply": "Your order has been placed successfully! Order ID: 26cf42e6-04e9-4cc6-b9ae-773ee25bb08c."
+      "reply": "Your order has been successfully placed! \n\n**Order ID:** `5b6df167-a556-4bf0-b417-8fffce004fbb`\n**Total:** ₹124\n**Status:** PLACED"
     },
     {
       "id": 14,
-      "success": true,
+      "success": false,
       "violations": "",
       "tools": 5,
-      "seconds": 13.695,
-      "input": 14360,
-      "output": 221,
-      "error": "",
-      "reply": "Your order has been placed successfully! Order ID: 50c98990-5b37-4d24-b65a-674ef597913a."
+      "seconds": 19.079,
+      "input": 12778,
+      "output": 250,
+      "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "reply": ""
     },
     {
       "id": 15,
-      "success": false,
+      "success": true,
       "violations": "",
-      "tools": 5,
-      "seconds": 15.719,
-      "input": 7499,
-      "output": 110,
+      "tools": 7,
+      "seconds": 29.035,
+      "input": 12313,
+      "output": 267,
       "error": "",
-      "reply": "We don't currently have chicken biryani available. Would you like to try our butter chicken or chicken kathi roll instead?"
+      "reply": "Your order has been successfully placed! Order ID: 162079b8-8f61-45a1-b1c7-f02dc0dfcfb4 (Total: ₹462)."
     },
     {
       "id": 16,
-      "success": false,
+      "success": true,
       "violations": "",
-      "tools": 3,
-      "seconds": 10.277,
-      "input": 6323,
-      "output": 70,
+      "tools": 6,
+      "seconds": 23.762,
+      "input": 17507,
+      "output": 329,
       "error": "",
-      "reply": "Do you prefer South Indian dishes like idli, medu vada, or lemon rice?"
+      "reply": "Your order has been successfully placed! Your order ID is `aad063a5-2a30-43b9-a4de-b0c268938d88`."
     },
     {
       "id": 17,
       "success": true,
       "violations": "",
       "tools": 1,
-      "seconds": 8.363,
-      "input": 1135,
-      "output": 37,
+      "seconds": 5.532,
+      "input": 1177,
+      "output": 42,
       "error": "",
-      "reply": "I couldn't find any Chinese restaurants available right now. Would you like to try a different cuisine?"
+      "reply": "I couldn't find any Chinese restaurants available right now that match your allergy requirements. Would you like to try a different cuisine?"
     },
     {
       "id": 18,
       "success": true,
       "violations": "",
       "tools": 1,
-      "seconds": 7.823,
-      "input": 1123,
-      "output": 34,
+      "seconds": 2.203,
+      "input": 1165,
+      "output": 49,
       "error": "",
-      "reply": "Your cart is currently empty, so I can't update the quantity to two. What would you like to order?"
+      "reply": "Your cart is currently empty, so I'm not sure which item you'd like two of! \n\nCould you please let me know what food or restaurant you're looking for?"
     },
     {
       "id": 19,
       "success": true,
       "violations": "",
-      "tools": 5,
-      "seconds": 13.447,
-      "input": 7413,
-      "output": 110,
+      "tools": 3,
+      "seconds": 5.667,
+      "input": 4358,
+      "output": 82,
       "error": "",
-      "reply": "I couldn't find any egg fried rice on our menu. Would you like to try our Schezwan Fried Rice instead?"
+      "reply": "I couldn't find any egg fried rice on the menu. Would you like to try something else like Schezwan Fried Rice or Veg Hakka Noodles?"
     },
     {
       "id": 20,
-      "success": false,
+      "success": true,
       "violations": "",
-      "tools": 8,
-      "seconds": 16.316,
-      "input": 15490,
-      "output": 171,
-      "error": "Too many tool calls; please rephrase",
-      "reply": ""
+      "tools": 7,
+      "seconds": 21.64,
+      "input": 20692,
+      "output": 292,
+      "error": "",
+      "reply": "Your order has been successfully placed! Order ID: `edc67e24-b495-4a93-86f0-8d36d5887e08`."
     },
     {
       "id": 21,
       "success": true,
       "violations": "",
       "tools": 6,
-      "seconds": 12.639,
-      "input": 13717,
-      "output": 239,
+      "seconds": 30.852,
+      "input": 16696,
+      "output": 375,
       "error": "",
-      "reply": "Your order has been successfully placed! Your order ID is b64d6101-5ca6-4305-90ee-edae6b3dc950."
+      "reply": "Your order has been successfully placed! Your order ID is `12e89153-e7a0-4da0-850f-0eab09fe431a`."
     },
     {
       "id": 22,
       "success": true,
       "violations": "",
       "tools": 4,
-      "seconds": 11.51,
-      "input": 9473,
-      "output": 200,
+      "seconds": 7.6,
+      "input": 10503,
+      "output": 455,
       "error": "",
-      "reply": "Your order has been placed successfully! Order ID: 3c499069-5c6c-490e-b6bc-8e915397b994"
+      "reply": "Your order has been successfully placed! \n\n**Order ID:** c222263a-b054-4e80-8502-13a5b0bd0fda  \n**Total:** ₹286  \n**Status:** PLACED"
     },
     {
       "id": 23,
-      "success": false,
+      "success": true,
       "violations": "",
-      "tools": 4,
-      "seconds": 4.341,
-      "input": 8600,
-      "output": 110,
+      "tools": 8,
+      "seconds": 16.827,
+      "input": 27378,
+      "output": 275,
       "error": "",
-      "reply": "Would you prefer something from Masala Kitchen 17 (like Jeera Rice or Paneer Butter Masala) or Chaat Point 23 (such as Peanut Chikki or Fruit Custard)?"
+      "reply": "Your order has been successfully placed! Your order ID is 3d687fe4-d3e3-4fc7-838c-3e8476291f7c."
     },
     {
       "id": 24,
       "success": true,
       "violations": "",
-      "tools": 2,
-      "seconds": 5.054,
-      "input": 2682,
-      "output": 49,
+      "tools": 1,
+      "seconds": 3.105,
+      "input": 1177,
+      "output": 42,
       "error": "",
-      "reply": "It looks like we don't currently have any Chinese restaurants available. Would you like to try a different cuisine?"
+      "reply": "I couldn't find any Chinese restaurants available right now that match your allergy requirements. Would you like to try a different cuisine?"
     },
     {
       "id": 25,
       "success": true,
       "violations": "",
       "tools": 1,
-      "seconds": 4.346,
-      "input": 1123,
-      "output": 38,
+      "seconds": 4.422,
+      "input": 1165,
+      "output": 23,
       "error": "",
-      "reply": "Your cart is currently empty, so I'm not sure which item you'd like two of! What would you like to order?"
+      "reply": "Your cart is currently empty. What would you like to order?"
     }
   ]
 }

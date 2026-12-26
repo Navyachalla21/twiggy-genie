@@ -1,0 +1,288 @@
+{
+  "summary": {
+    "intents": 25,
+    "task_success": "17/25",
+    "runs_with_errors": 6,
+    "constraint_violations": 0,
+    "avg_tool_calls": 3.76,
+    "avg_latency_s": 10.4,
+    "est_cost_usd": 0.0782
+  },
+  "rows": [
+    {
+      "id": 1,
+      "success": true,
+      "violations": "",
+      "tools": 7,
+      "seconds": 12.773,
+      "input": 27258,
+      "output": 266,
+      "error": "",
+      "reply": "Your order has been placed successfully! Order ID: ea0c8608-6d78-4cb5-9e6c-fdae874cf2dd"
+    },
+    {
+      "id": 2,
+      "success": false,
+      "violations": "",
+      "tools": 6,
+      "seconds": 12.019,
+      "input": 14226,
+      "output": 242,
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 52.700300943s.",
+      "reply": ""
+    },
+    {
+      "id": 3,
+      "success": false,
+      "violations": "",
+      "tools": 0,
+      "seconds": 1.995,
+      "input": 0,
+      "output": 0,
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 35.655980905s.",
+      "reply": ""
+    },
+    {
+      "id": 4,
+      "success": true,
+      "violations": "",
+      "tools": 0,
+      "seconds": 1.687,
+      "input": 566,
+      "output": 14,
+      "error": "",
+      "reply": "What kind of cuisine or flavors are you in the mood for today?"
+    },
+    {
+      "id": 5,
+      "success": false,
+      "violations": "",
+      "tools": 5,
+      "seconds": 12.751,
+      "input": 8578,
+      "output": 154,
+      "error": "",
+      "reply": "The total comes to ₹1430 for 10 portions of Pav Bhaji. Shall I place it? (yes/no)"
+    },
+    {
+      "id": 6,
+      "success": true,
+      "violations": "",
+      "tools": 7,
+      "seconds": 27.688,
+      "input": 12617,
+      "output": 280,
+      "error": "",
+      "reply": "Your order has been successfully placed! Your order ID is `9f70f545-e9f6-4091-bc9f-3f068dcd4747`."
+    },
+    {
+      "id": 7,
+      "success": true,
+      "violations": "",
+      "tools": 6,
+      "seconds": 26.972,
+      "input": 18775,
+      "output": 406,
+      "error": "",
+      "reply": "D0008\nYour order has been placed successfully! Your order ID is `bbf2b73b-81f4-40ca-a14c-5cc8b4ec105e`."
+    },
+    {
+      "id": 8,
+      "success": true,
+      "violations": "",
+      "tools": 4,
+      "seconds": 16.958,
+      "input": 12285,
+      "output": 405,
+      "error": "",
+      "reply": "Your order has been successfully placed! Your order ID is `be147392-3d0b-47bd-9dfa-82ad97e989c0`."
+    },
+    {
+      "id": 9,
+      "success": false,
+      "violations": "",
+      "tools": 4,
+      "seconds": 6.588,
+      "input": 11091,
+      "output": 204,
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 32.932710374s.",
+      "reply": ""
+    },
+    {
+      "id": 10,
+      "success": true,
+      "violations": "",
+      "tools": 1,
+      "seconds": 4.353,
+      "input": 1177,
+      "output": 48,
+      "error": "",
+      "reply": "I'm sorry, but I couldn't find any Chinese restaurants available right now that match your allergy requirements. Would you like to try a different cuisine?"
+    },
+    {
+      "id": 11,
+      "success": true,
+      "violations": "",
+      "tools": 1,
+      "seconds": 8.42,
+      "input": 1165,
+      "output": 24,
+      "error": "",
+      "reply": "Your cart is currently empty. What would you like to order today?"
+    },
+    {
+      "id": 12,
+      "success": true,
+      "violations": "",
+      "tools": 3,
+      "seconds": 10.993,
+      "input": 5120,
+      "output": 104,
+      "error": "",
+      "reply": "I couldn't find any egg fried rice available right now. However, I found other options like Schezwan Fried Rice and Veg Hakka Noodles at Urban Point 120. Would you like to try one of those instead?"
+    },
+    {
+      "id": 13,
+      "success": true,
+      "violations": "",
+      "tools": 4,
+      "seconds": 10.084,
+      "input": 11619,
+      "output": 378,
+      "error": "",
+      "reply": "Your order has been successfully placed! Your order ID is `e5e18bb7-0afd-4990-98eb-30802e00c629`. Enjoy your Gulab Jamun!"
+    },
+    {
+      "id": 14,
+      "success": false,
+      "violations": "",
+      "tools": 5,
+      "seconds": 7.933,
+      "input": 12783,
+      "output": 266,
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 36.123769828s.",
+      "reply": ""
+    },
+    {
+      "id": 15,
+      "success": true,
+      "violations": "",
+      "tools": 7,
+      "seconds": 11.914,
+      "input": 12387,
+      "output": 269,
+      "error": "",
+      "reply": "Your order has been successfully placed! Your order ID is `ee1b868a-db3c-4cc8-b305-f156cbd80f5d`."
+    },
+    {
+      "id": 16,
+      "success": false,
+      "violations": "",
+      "tools": 5,
+      "seconds": 12.225,
+      "input": 12017,
+      "output": 225,
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 42.015094429s.",
+      "reply": ""
+    },
+    {
+      "id": 17,
+      "success": true,
+      "violations": "",
+      "tools": 1,
+      "seconds": 5.061,
+      "input": 1177,
+      "output": 42,
+      "error": "",
+      "reply": "I couldn't find any Chinese restaurants available right now that match your allergy requirements. Would you like to try a different cuisine?"
+    },
+    {
+      "id": 18,
+      "success": true,
+      "violations": "",
+      "tools": 1,
+      "seconds": 5.885,
+      "input": 1165,
+      "output": 34,
+      "error": "",
+      "reply": "Your cart is currently empty, so there isn't anything to double right now! What would you like to order?"
+    },
+    {
+      "id": 19,
+      "success": true,
+      "violations": "",
+      "tools": 3,
+      "seconds": 4.236,
+      "input": 4938,
+      "output": 77,
+      "error": "",
+      "reply": "I couldn't find any egg fried rice on the menu. Would you like to try our Schezwan Fried Rice instead?"
+    },
+    {
+      "id": 20,
+      "success": false,
+      "violations": "",
+      "tools": 6,
+      "seconds": 16.734,
+      "input": 11936,
+      "output": 179,
+      "error": "",
+      "reply": "I'm sorry, but I couldn't find any specific dessert options under 150 right now. Would you like to check out some savory snacks or street food options under 150 instead?"
+    },
+    {
+      "id": 21,
+      "success": true,
+      "violations": "",
+      "tools": 6,
+      "seconds": 11.614,
+      "input": 14017,
+      "output": 383,
+      "error": "",
+      "reply": "Your order (ID: 2c25b15e-a48f-4948-bfed-77b2e25eeb7a) has been successfully placed! Total: ₹184."
+    },
+    {
+      "id": 22,
+      "success": true,
+      "violations": "",
+      "tools": 4,
+      "seconds": 11.31,
+      "input": 12275,
+      "output": 408,
+      "error": "",
+      "reply": "Your order (ID: `78da840a-2af1-4e33-9c92-42dbde59607d`) has been successfully placed! Total is ₹456. Enjoy your chicken biryani!"
+    },
+    {
+      "id": 23,
+      "success": false,
+      "violations": "",
+      "tools": 6,
+      "seconds": 10.9,
+      "input": 12808,
+      "output": 130,
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 51.291493541s.",
+      "reply": ""
+    },
+    {
+      "id": 24,
+      "success": true,
+      "violations": "",
+      "tools": 1,
+      "seconds": 5.569,
+      "input": 1177,
+      "output": 34,
+      "error": "",
+      "reply": "No Chinese restaurants were found at the moment. Would you like to try a different cuisine?"
+    },
+    {
+      "id": 25,
+      "success": true,
+      "violations": "",
+      "tools": 1,
+      "seconds": 2.194,
+      "input": 1165,
+      "output": 41,
+      "error": "",
+      "reply": "Your cart is currently empty, so I'm not sure which item you'd like two of! \n\nWhat would you like to order today?"
+    }
+  ]
+}

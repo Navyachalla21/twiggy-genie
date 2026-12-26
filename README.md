@@ -37,6 +37,12 @@ Success checks are approximate: order placed after "yes", or a question asked, o
 |---|---|---|---|---|---|---|
 | 1 (single message, then "yes") | 17/25 | 0 | 1 | 3.64 | 9.4 s | $0.0622 |
 
+| 2 (follow-up added, 15 s pauses) | 17/25 | 0 | 6 (rate limit) | 3.76 | 10.4 s | $0.0782 |
+| 3 (follow-up added, 40 s pauses) | 22/25 | 0 | 1 (model busy) | 4.12 | 12.3 s | $0.0861 |
+
+Run 3 failures: intent 2 found nothing suitable open; intent 5 stopped on the spending limit; intent 14 hit a busy model.
+Cost is estimated at paid flash-lite rates; the runs used the free tier.
+
 Model: gemini-3.5-flash-lite. Run at night (IST), when some restaurants are closed.
 
 Failure studied: intent 20 ("a dessert under 150") searched repeatedly and hit the tool limit. Change: the prompt now caps searches at 3 per message.
