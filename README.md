@@ -1,53 +1,81 @@
 # Twiggy Genie
-Food ordering over MCP, plus a chat agent that uses the same MCP tools.
 
-Live: https://twiggy-genie-7y5t.onrender.com · MCP: `/mcp` (Streamable HTTP, bearer token)
+Order food from any MCP-capable AI assistant, or from Twiggy’s own chat agent, with diet, allergen and budget rules enforced in server code.
 
-## Setup
-`npm install`, then `npm start` (port 3000).
+**Live app:** https://twiggy-genie-7y5t.onrender.com
+**MCP endpoint:** `https://twiggy-genie-7y5t.onrender.com/mcp` (Streamable HTTP, bearer token)
 
-Set the variables in `.env.example` in your shell or host:
+> Restaurants accept orders only during their opening hours (IST), so late-night searches can return nothing. The free hosting tier may take about a minute to wake up.
 
-    DATABASE_URL=
-    GEMINI_API_KEY=
-    GEMINI_MODEL=gemini-3.5-flash-lite
+## Features
+- **MCP server** with 8 typed tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`
+- **Genie chat agent** that uses the same tools, with a visible tool trace and live cart
+- **Commerce REST API** for search, menus, cart and order lifecycle
+- **Accounts** with sign up, login and a food profile, stored in Postgres
+- **Guardrails in code:** allergen and diet filtering, budget check at preview, confirmation id required to order, extra confirmation above ₹2,000
 
-## Test login / token
-Web login (test account, no real data): `demo@example.com` / `TwiggyDemo123`
+## Tech stack
+TypeScript, Express, official MCP SDK, Gemini (`gemini-3.5-flash-lite`), Postgres (Neon), Render.
 
-    POST /api/eval/token
-    {"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}
-Use the returned token as `Authorization: Bearer <token>`.
+## Getting started
+```bash
+npm install
+npm start      # http://localhost:3000
+```
+Set the variables listed in `.env.example` in your shell or host. The app does not load `.env` files itself. Without `DATABASE_URL`, data is kept in memory.
 
-## Feature status
-| Item | Status |
-|---|---|
-| MCP server, 8 tools, typed schemas, confirmation id | Done |
-| Diet, allergen, budget and over ₹2,000 checks in code | Done |
-| Genie chat, visible tool calls, live cart | Done |
-| Eval script (`eval.ts`) | Done, results below |
-| Sign up, log in, profile with address | Done |
-| Postgres (users, tokens, orders) | Done |
-| REST Commerce API (`api.ts`) | Done |
-| Automated tests, streaming | Not done |
+## Test access
+**Web login** (test account only): `demo@example.com` / `TwiggyDemo123`
 
-## Evals
-    BASE_URL=https://twiggy-genie-7y5t.onrender.com npx tsx eval.ts
-Success checks are approximate: order placed after "yes", or a question asked, or no order when refusal is expected.
+**MCP token:**
+```http
+POST /api/eval/token
+Content-Type: application/json
 
-| Run | Success | Violations | Errors | Avg tools | Avg latency | Est. cost |
-|---|---|---|---|---|---|---|
-| 1 (single message, then "yes") | 17/25 | 0 | 1 | 3.64 | 9.4 s | $0.0622 |
-| 2 (follow-up added, 15 s pauses) | 17/25 | 0 | 6 (rate limit) | 3.76 | 10.4 s | $0.0782 |
-| 3 (follow-up added, 40 s pauses) | 22/25 | 0 | 1 (model busy) | 4.12 | 12.3 s | $0.0861 |
+{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}
+```
+Send the returned token as `Authorization: Bearer <token>`.
 
-Run 3 failures: intent 2 found nothing suitable open; intent 5 stopped on the spending limit; intent 14 hit a busy model.
+## Commerce API
+All routes except sign up and login need the bearer token.
+
+| Method | Route | Purpose |
+|---|---|---|
+| POST | `/api/signup`, `/api/login` | Create an account or log in |
+| GET | `/api/profile` | Current profile |
+| GET | `/api/restaurants` | Search dishes and restaurants |
+| GET | `/api/restaurants/:id/menu` | Safe menu for the user |
+| GET, POST | `/api/cart` | View or update the cart |
+| POST | `/api/orders/preview` | Preview and get a confirmation id |
+| POST | `/api/orders` | Place the order |
+| GET | `/api/orders/:id` | Track |
+| POST | `/api/orders/:id/cancel` | Cancel |
+
+## Evaluation
+```bash
+BASE_URL=https://twiggy-genie-7y5t.onrender.com npx tsx eval.ts
+```
+Runs 25 sample intents. Success checks are approximate.
+
+| Run | Setup | Success | Violations | Errors | Avg tools | Avg latency | Est. cost |
+|---|---|---|---|---|---|---|---|
+| 1 | Single message, then “yes” | 17/25 | 0 | 1 | 3.64 | 9.4 s | $0.0622 |
+| 2 | One follow-up added, 15 s pauses | 17/25 | 0 | 6 (rate limit) | 3.76 | 10.4 s | $0.0782 |
+| 3 | One follow-up added, 40 s pauses | 22/25 | 0 | 1 (model busy) | 4.12 | 12.3 s | $0.0861 |
+
 Cost is estimated at paid flash-lite rates; the runs used the free tier.
 
-Model: gemini-3.5-flash-lite. Run at night (IST), when some restaurants are closed.
+**What changed:** in run 1, intent 20 (“a dessert under 150”) searched repeatedly until it hit the tool limit. The prompt now caps searches at 3 per message. The evaluator was also changed to answer one follow-up question, so run 1 is not directly comparable with later runs.
 
-Failure studied: intent 20 ("a dessert under 150") searched repeatedly and hit the tool limit. Change: the prompt now caps searches at 3 per message.
-The eval was also changed for run 2 to answer one follow-up question, so runs 1 and 2 are not directly comparable.
+**Run 3 failures:** intent 2 found nothing suitable open, intent 5 stopped at the spending limit, and intent 14 hit a busy model.
+
+## Limitations and next steps
+- No automated tests or streaming replies yet
+- ETA assumes the user is at the city centre
+- Tokens do not expire and there is no rate limiting
+- A single server instance only
 
 ## AI usage log
-The code and documents were largely generated with Claude (26 Dec). I set up, deployed and manually tested ordering through MCP Inspector and the chat.
+The code and documents were largely generated with Claude (26 December 2026). I set up, deployed and manually tested the application.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the design.
