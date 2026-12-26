@@ -6,13 +6,15 @@ Live: https://twiggy-genie-7y5t.onrender.com · MCP: `/mcp` (Streamable HTTP, be
 ## Setup
 `npm install`, then `npm start` (port 3000).
 
-`.env.example` values, set in your shell or host:
+Set the variables in `.env.example` in your shell or host:
 
     DATABASE_URL=
     GEMINI_API_KEY=
     GEMINI_MODEL=gemini-3.5-flash-lite
 
 ## Test login / token
+Web login (test account, no real data): `demo@example.com` / `TwiggyDemo123`
+
     POST /api/eval/token
     {"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}
 Use the returned token as `Authorization: Bearer <token>`.
@@ -36,7 +38,6 @@ Success checks are approximate: order placed after "yes", or a question asked, o
 | Run | Success | Violations | Errors | Avg tools | Avg latency | Est. cost |
 |---|---|---|---|---|---|---|
 | 1 (single message, then "yes") | 17/25 | 0 | 1 | 3.64 | 9.4 s | $0.0622 |
-
 | 2 (follow-up added, 15 s pauses) | 17/25 | 0 | 6 (rate limit) | 3.76 | 10.4 s | $0.0782 |
 | 3 (follow-up added, 40 s pauses) | 22/25 | 0 | 1 (model busy) | 4.12 | 12.3 s | $0.0861 |
 
